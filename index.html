@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valtera Signals — Valtera Frameworks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-1: #07111f;
+      --bg-2: #0d1830;
+      --bg-3: #16233d;
+      --ink: #ecf1f7;
+      --muted: #a7b1c4;
+      --line: rgba(255,255,255,0.1);
+      --panel: rgba(13, 22, 39, 0.58);
+      --panel-strong: rgba(12, 20, 34, 0.82);
+      --red: #db4b5d;
+      --amber: #e4a248;
+      --green: #60b29a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 18%, rgba(43, 77, 146, 0.22), transparent 28%),
+        radial-gradient(circle at 82% 12%, rgba(133, 145, 255, 0.12), transparent 24%),
+        radial-gradient(circle at 72% 70%, rgba(255,255,255,0.05), transparent 28%),
+        linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 48%, #09111f 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0) 28%) top right / 58% 55% no-repeat,
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0)) center / 100% 100% no-repeat;
+      mix-blend-mode: screen;
+      opacity: 0.6;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.7) 0.5px, transparent 0.7px);
+      background-size: 10px 10px;
+    }
+
+    .glass {
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    }
+
+    .glass-soft {
+      background: rgba(12, 20, 34, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(241,245,249,0.9));
+      color: #233042;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 28px 65px rgba(3, 7, 18, 0.35);
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 26px;
+      height: 24px;
+      display: inline-block;
+      transform: translateY(1px);
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      background: linear-gradient(180deg, #e25668, #c9374f);
+      border-radius: 4px;
+    }
+
+    .brand-mark::before {
+      width: 13px;
+      height: 24px;
+      left: 0;
+      top: 0;
+      transform: skewY(26deg);
+    }
+
+    .brand-mark::after {
+      width: 13px;
+      height: 24px;
+      right: 0;
+      top: 0;
+      transform: skewY(-26deg);
+    }
+
+    .signal-dot { width: 14px; height: 14px; border-radius: 999px; display: inline-block; }
+    .signal-red { background: linear-gradient(180deg, #ef5d61, #d4333b); }
+    .signal-amber { background: linear-gradient(180deg, #f1b458, #ec8c28); }
+    .signal-neutral { background: linear-gradient(180deg, #b7c0ce, #9ca7b8); }
+
+    .muted-line { border-color: rgba(148, 163, 184, 0.18); }
+
+    .grid-fade {
+      background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.7), transparent 86%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.7), transparent 86%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-white/20 selection:text-white">
+  <div class="pointer-events-none absolute inset-0 grid-fade"></div>
+
+  <div class="relative min-h-screen">
+    <header class="relative z-20">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-8 md:px-10">
+        <div class="flex items-center gap-3">
+          <span class="brand-mark"></span>
+          <div class="flex items-end gap-2">
+            <span class="text-3xl font-semibold tracking-tight text-white">Valtera</span>
+            <span class="pb-1 text-xs font-semibold uppercase tracking-[0.26em] text-slate-300">Frameworks</span>
+          </div>
+        </div>
+
+        <a href="#waitlist" class="rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10 hover:border-white/25">Get early access</a>
+      </div>
+    </header>
+
+    <main class="relative z-10">
+      <section class="mx-auto grid max-w-7xl gap-10 px-6 pb-16 pt-4 md:px-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12 lg:pb-24">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200 shadow-lg shadow-black/10">
+            <span class="text-emerald-300">▼</span>
+            <span class="font-semibold text-white">Valtera</span>
+            <span class="font-medium uppercase tracking-[0.18em] text-emerald-300">Signals</span>
+          </div>
+
+          <h1 class="mt-7 max-w-3xl text-4xl font-semibold leading-tight text-white md:text-6xl md:leading-[1.04]">
+            See what’s changing in your clients before it becomes a problem.
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300 md:text-2xl md:leading-10">
+            Spot early signs of financial change across clients—before issues become obvious.
+          </p>
+
+          <p class="mt-4 text-sm font-medium uppercase tracking-[0.18em] text-slate-400">
+            Built for accounting firms managing multiple clients.
+          </p>
+
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <a href="#waitlist" class="rounded-2xl bg-white px-7 py-4 text-base font-semibold text-slate-950 transition hover:opacity-90">Get early access</a>
+            <a href="#how-it-works" class="rounded-2xl border border-white/15 bg-white/5 px-7 py-4 text-base font-medium text-white transition hover:bg-white/10 hover:border-white/25">How it works</a>
+          </div>
+        </div>
+
+        <div class="hero-card w-full rounded-[2rem]">
+          <div class="flex items-center justify-between border-b border-slate-200/90 px-7 py-5 md:px-8">
+            <div class="flex items-center gap-3">
+              <span class="brand-mark scale-[0.85]"></span>
+              <div class="text-2xl font-semibold tracking-tight text-slate-700">Valtera Signals</div>
+            </div>
+
+            <div class="hidden items-center gap-5 text-sm text-slate-500 md:flex">
+              <span>Filter: Active</span>
+              <span>Sort: Priority</span>
+              <span class="text-2xl leading-none">☰</span>
+            </div>
+          </div>
+
+          <div class="px-7 py-3 md:px-8">
+            <div class="grid grid-cols-[1.3fr_1fr] items-center gap-6 border-b muted-line py-5 text-lg">
+              <div class="flex items-center gap-4 font-semibold text-slate-700"><span class="signal-dot signal-red"></span> XYZ Plumbing</div>
+              <div class="font-medium text-red-500">Margin compression forming</div>
+            </div>
+            <div class="grid grid-cols-[1.3fr_1fr] items-center gap-6 border-b muted-line py-5 text-lg">
+              <div class="flex items-center gap-4 font-semibold text-slate-700"><span class="signal-dot signal-amber"></span> ABC Electrical</div>
+              <div class="font-medium text-amber-500">Liquidity tightening emerging</div>
+            </div>
+            <div class="grid grid-cols-[1.3fr_1fr] items-center gap-6 border-b muted-line py-5 text-lg">
+              <div class="flex items-center gap-4 font-semibold text-slate-700"><span class="signal-dot signal-amber"></span> LMN Retail</div>
+              <div class="font-medium text-orange-500">Cost pressure building</div>
+            </div>
+            <div class="grid grid-cols-[1.3fr_1fr] items-center gap-6 border-b muted-line py-5 text-lg">
+              <div class="flex items-center gap-4 font-semibold text-slate-700"><span class="signal-dot signal-neutral"></span> Smith &amp; Co. Law</div>
+              <div class="text-slate-500">Cash flow stable</div>
+            </div>
+            <div class="grid grid-cols-[1.3fr_1fr] items-center gap-6 border-b muted-line py-5 text-lg">
+              <div class="flex items-center gap-4 font-semibold text-slate-700"><span class="signal-dot signal-neutral"></span> Greenline Logistics</div>
+              <div class="text-slate-500">Revenue steady</div>
+            </div>
+            <div class="grid grid-cols-[1.3fr_1fr] items-center gap-6 py-5 text-lg">
+              <div class="flex items-center gap-4 font-semibold text-slate-700"><span class="signal-dot signal-neutral"></span> Bella’s Bistro</div>
+              <div class="text-slate-500">No issues</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-6 pb-8 md:px-10">
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="glass-soft rounded-[1.75rem] p-7">
+            <p class="text-sm font-medium uppercase tracking-[0.22em] text-slate-400">Problem</p>
+            <p class="mt-5 text-2xl font-semibold text-white">Most accounting tools show what’s already happened.</p>
+            <p class="mt-4 text-lg leading-8 text-slate-300">By the time issues are visible, they are often already difficult to act on.</p>
+          </div>
+          <div class="glass-soft rounded-[1.75rem] p-7">
+            <p class="text-sm font-medium uppercase tracking-[0.22em] text-slate-400">Reality</p>
+            <p class="mt-5 text-2xl font-semibold text-white">Across multiple clients, early signals are easy to miss.</p>
+            <p class="mt-4 text-lg leading-8 text-slate-300">Especially when change builds gradually across margins, liquidity, costs, or cash flow.</p>
+          </div>
+          <div class="glass-soft rounded-[1.75rem] p-7">
+            <p class="text-sm font-medium uppercase tracking-[0.22em] text-slate-400">Outcome</p>
+            <p class="mt-5 text-2xl font-semibold text-white">Valtera Signals surfaces where attention may be needed.</p>
+            <p class="mt-4 text-lg leading-8 text-slate-300">A calmer way to notice meaningful client change earlier without noisy dashboards or overclaiming.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="mx-auto max-w-7xl px-6 py-20 md:px-10">
+        <div class="mb-12">
+          <div class="flex flex-wrap items-center gap-3 text-sm text-slate-300">
+            <span class="inline-flex items-center gap-2 font-semibold text-white"><span class="text-emerald-300">▼</span> Valtera Signals</span>
+            <span class="text-slate-500">|</span>
+            <span>Early visibility across your clients</span>
+          </div>
+          <h2 class="mt-5 max-w-4xl text-4xl font-semibold leading-tight text-white md:text-5xl">A simple way to surface financial change over time.</h2>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="rounded-[1.75rem] border border-slate-200/70 bg-white p-8 text-slate-900 shadow-2xl shadow-black/10">
+            <div class="text-5xl font-semibold tracking-tight text-emerald-700/90">01</div>
+            <h3 class="mt-6 text-3xl font-semibold leading-tight">Track financial data over time</h3>
+            <p class="mt-4 text-lg leading-8 text-slate-600">Observe client financial structure across periods instead of relying on a single moment in isolation.</p>
+          </div>
+          <div class="rounded-[1.75rem] border border-slate-200/70 bg-white p-8 text-slate-900 shadow-2xl shadow-black/10">
+            <div class="text-5xl font-semibold tracking-tight text-emerald-700/90">02</div>
+            <h3 class="mt-6 text-3xl font-semibold leading-tight">Detect meaningful shifts</h3>
+            <p class="mt-4 text-lg leading-8 text-slate-600">Surface changes in margins, liquidity, cost patterns, and cash flow when they begin to move.</p>
+          </div>
+          <div class="rounded-[1.75rem] border border-slate-200/70 bg-white p-8 text-slate-900 shadow-2xl shadow-black/10">
+            <div class="text-5xl font-semibold tracking-tight text-emerald-700/90">03</div>
+            <h3 class="mt-6 text-3xl font-semibold leading-tight">See where attention is needed</h3>
+            <p class="mt-4 text-lg leading-8 text-slate-600">No advice. No ranking theatre. Just a clearer view of what is starting to change across the portfolio.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="waitlist" class="mx-auto max-w-7xl px-6 pb-20 md:px-10">
+        <div class="glass rounded-[2rem] p-8 md:p-12">
+          <div class="max-w-3xl">
+            <h2 class="text-4xl font-semibold text-white md:text-5xl">Stay ahead of client changes</h2>
+            <p class="mt-5 text-lg leading-8 text-slate-300">Join our early user group to help shape Valtera Signals and get first access as the product evolves.</p>
+          </div>
+
+          <form action="https://formspree.io/f/maqapbpv" method="POST" class="mt-10 grid gap-4 md:grid-cols-1">
+
+  <input
+    type="text"
+    name="first_name"
+    placeholder="First name"
+    required
+    class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-base text-white placeholder:text-slate-500 focus:border-white/25 focus:outline-none"
+  />
+
+  <input
+    type="email"
+    name="email"
+    placeholder="Email address"
+    required
+    class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-base text-white placeholder:text-slate-500 focus:border-white/25 focus:outline-none"
+  />
+
+  <!-- 🔥 THIS IS YOUR UPGRADE (MOST IMPORTANT FIELD) -->
+  <textarea
+    name="challenge"
+    placeholder="What’s your biggest challenge managing clients?"
+    rows="3"
+    class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-base text-white placeholder:text-slate-500 focus:border-white/25 focus:outline-none"
+  ></textarea>
+
+  <button
+    type="submit"
+    class="rounded-2xl bg-white px-8 py-4 text-base font-semibold text-slate-950 transition hover:opacity-90"
+  >
+    Request early access
+  </button>
+
+</form>
+
+          <p class="mt-3 text-sm text-slate-500">Currently speaking with accounting firms to shape early development. We’ll keep communication light and relevant.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-white/10">
+      <div class="mx-auto flex max-w-7xl flex-col gap-5 px-6 py-8 text-sm text-slate-400 md:flex-row md:items-center md:justify-between md:px-10">
+        <div class="flex items-center gap-3">
+          <span class="brand-mark scale-[0.88]"></span>
+          <div class="flex items-end gap-2">
+            <span class="text-2xl font-semibold tracking-tight text-white">Valtera</span>
+            <span class="pb-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-300">Frameworks</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <span>© 2026 Valtera Frameworks. All rights reserved.</span>
+          <span class="hidden text-slate-600 md:inline">·</span>
+          <a href="https://www.linkedin.com/in/patrick-cauchi-002567362/" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
